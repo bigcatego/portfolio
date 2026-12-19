@@ -21,6 +21,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: portfolio-site
     steps:
       - uses: actions/checkout@v4
 
