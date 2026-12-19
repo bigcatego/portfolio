@@ -1,0 +1,56 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+# Required for GitHub -> AWS OIDC. No long-lived AWS keys are stored in GitHub.
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  STACK: portfolio-site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy infrastructure
+        run: |
+          aws cloudformation deploy --stack-name "$STACK" \
+            --template-file template.yaml --no-fail-on-empty-changeset
+
+      - name: Read stack outputs
+        run: |
+          out() { aws cloudformation describe-stacks --stack-name "$STACK" \
+            --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          echo "BUCKET=$(out BucketName)" >> "$GITHUB_ENV"
+          echo "DIST=$(out DistributionId)" >> "$GITHUB_ENV"
+          echo "URL=$(out SiteUrl)" >> "$GITHUB_ENV"
+
+      - name: Upload site
+        run: |
+          aws s3 cp index.html "s3://$BUCKET/index.html" --cache-control "no-cache" --content-type "text/html; charset=utf-8"
+          aws s3 sync js "s3://$BUCKET/js" --delete --cache-control "public, max-age=604800" --content-type "application/javascript"
+          aws s3 sync assets "s3://$BUCKET/assets" --delete --cache-control "public, max-age=2592000"
+          if [ -f favicon.svg ]; then aws s3 cp favicon.svg "s3://$BUCKET/favicon.svg" --cache-control "public, max-age=604800"; fi
+
+      - name: Invalidate CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" > /dev/null
+
+      - name: Summary
+        run: echo "Live at $URL" | tee -a "$GITHUB_STEP_SUMMARY"
