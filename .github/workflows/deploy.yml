@@ -24,6 +24,17 @@ jobs:
     environment: portfolio-site   # variables AWS_ROLE_ARN and AWS_REGION live in this environment
     steps:
       - uses: actions/checkout@v4
+      
+      # TEMPORARY: prints the identity GitHub presents to AWS. Delete once the deploy works.
+      - name: Inspect OIDC token claims
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken('sts.amazonaws.com');
+            const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+            console.log("OIDC Issuer:", payload.iss);
+            console.log("OIDC Audience:", payload.aud);
+            console.log("OIDC Subject:", payload.sub);
 
       # TEMPORARY: prints the identity GitHub presents to AWS. Delete once the deploy works.
       - name: Inspect OIDC token claims

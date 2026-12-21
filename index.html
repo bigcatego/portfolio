@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a1a22">
-<style>html{background:#edeee8}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0a1a22}}html[data-theme="dark"]{background:#0a1a22}body{margin:0}</style>
+<meta name="theme-color" content="#041220">
+<style>html{background:#f4f8f8}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#041220}}html[data-theme="dark"]{background:#041220}body{margin:0}</style>
 <title>Harmony Mncube</title>
 <meta name="description" content="Harmony Mncube, data engineer in Johannesburg. Real-time and batch pipelines on Kafka, PySpark and AWS.">
 <meta property="og:title" content="Harmony Mncube, data engineer">
@@ -12,47 +12,37 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@200..700&display=swap">
 <style>
   /* Concept: a field of dots that behaves like water. Towers ping, ripples travel, the page scrolls as a stack of sheets. */
   :root {
-    --bg: #edeee8;
-    --bg2: #e1e5de;
-    --ink: #0c1f29;
-    --mute: #4d626b;
-    --line: #0c1f2a26;
-    --accent: #0b6b80;
-    --accent-ink: #effafc;
-    --dot: #4d626b;
-    --inv-bg: #0c1f29;
-    --inv-fg: #edeee8;
-    --inv-mute: #93a8b0;
-    --inv-accent: #7fd6e6;
-    --inv-dot: #93a8b0;
-    --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --bg: #f4f8f8; --bg2: #e4eff0; --ink: #041220; --mute: #46606f; --line: #c9dce0;
+    --accent: #0b6e66; --accent-ink: #f4f8f8; --dot: #46606f;
+    --inv-bg: #041220; --inv-fg: #e8f4f8; --inv-mute: #9db9c9; --inv-accent: #5fe9d6; --inv-dot: #9db9c9;
+    --f-display: "Outfit", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: var(--f-body);
     --sheet-r: 2rem;
     --frame-r: 1.25rem 5rem 1.25rem 1.25rem;
     --nav-h: 4rem;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0a1a22; --bg2: #11262f; --ink: #e9e4d6; --mute: #93a8b0; --line: #e9e4d62b;
-      --accent: #7fd6e6; --accent-ink: #04222b; --dot: #93a8b0;
-      --inv-bg: #e9e4d6; --inv-fg: #0a1a22; --inv-mute: #3f5760; --inv-accent: #0b6b80; --inv-dot: #3f5760;
+      --bg: #041220; --bg2: #0b2740; --ink: #e8f4f8; --mute: #9db9c9; --line: #16405e;
+      --accent: #5fe9d6; --accent-ink: #041220; --dot: #9db9c9;
+      --inv-bg: #e4eff0; --inv-fg: #041220; --inv-mute: #46606f; --inv-accent: #0b6e66; --inv-dot: #46606f;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0a1a22; --bg2: #11262f; --ink: #e9e4d6; --mute: #93a8b0; --line: #e9e4d62b;
-    --accent: #7fd6e6; --accent-ink: #04222b; --dot: #93a8b0;
-    --inv-bg: #e9e4d6; --inv-fg: #0a1a22; --inv-mute: #3f5760; --inv-accent: #0b6b80; --inv-dot: #3f5760;
+    --bg: #041220; --bg2: #0b2740; --ink: #e8f4f8; --mute: #9db9c9; --line: #16405e;
+      --accent: #5fe9d6; --accent-ink: #041220; --dot: #9db9c9;
+      --inv-bg: #e4eff0; --inv-fg: #041220; --inv-mute: #46606f; --inv-accent: #0b6e66; --inv-dot: #46606f;
     color-scheme: dark;
   }
 
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
   *, *::before, *::after { box-sizing: border-box; }
   a { color: inherit; }
@@ -66,7 +56,7 @@
     padding-left: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
     padding-right: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
   }
-  .mono { font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .mono { font-family: var(--f-mono); font-size: 0.8125rem; font-weight: 500; }
   .skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; border-radius: 0.5rem; }
   .skip:focus { top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
 
@@ -112,12 +102,12 @@
   .hero-in a { pointer-events: auto; }
   .kicker { color: var(--accent); display: flex; align-items: center; gap: 0.75rem; }
   .kicker::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
-  h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.6rem, 17.5vw, 13rem); line-height: 0.86; letter-spacing: -0.045em; font-variation-settings: "wdth" 100, "wght" 700, "opsz" 96; }
+  h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 0.86; letter-spacing: -0.045em; }
   h1 .l { display: block; }
   h1 .l:nth-child(2) { padding-left: clamp(1.5rem, 11vw, 11rem); }
   .cw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
   .ci { display: inline-block; will-change: transform; }
-  .lede { max-width: 34ch; font-size: clamp(1.15rem, 2.1vw, 1.55rem); line-height: 1.4; font-weight: 400; }
+  .lede { max-width: 34ch; font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.4; font-weight: 400; }
   .lede b { font-weight: 600; box-shadow: inset 0 -0.38em 0 color-mix(in srgb, var(--accent) 24%, transparent); }
   .hero-foot { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; color: var(--mute); }
   .hero-foot li { display: flex; align-items: center; gap: 0.6rem; }
@@ -163,7 +153,7 @@
   .sec { padding-block: clamp(5rem, 13vw, 10rem) 0; }
   .sec-head { position: relative; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
   .label { color: var(--accent); margin-bottom: 1rem; }
-  h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(2.4rem, 7.2vw, 6rem); line-height: 0.95; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; font-variation-settings: "wdth" 90, "opsz" 96; }
+  h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 0.95; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; }
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
   .wi { display: inline-block; }
   .rings { position: absolute; right: -4%; top: 50%; width: clamp(10rem, 32vw, 24rem); aspect-ratio: 1; transform: translateY(-55%); pointer-events: none; z-index: 0; }
@@ -182,10 +172,10 @@
     .sheets { gap: 6vh; padding-bottom: 8vh; }
   }
   .kick { color: var(--mute); margin-bottom: 1rem; }
-  h3 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; font-variation-settings: "wdth" 92, "opsz" 72; margin-bottom: 1.1rem; text-wrap: balance; }
+  h3 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1; letter-spacing: -0.03em; margin-bottom: 1.1rem; text-wrap: balance; }
   .sheet-text > p { max-width: 52ch; color: var(--ink); }
   .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.75rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
-  .metrics dt { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.6rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .metrics dt { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .metrics dd { margin: 0.45rem 0 0; font-size: 0.9rem; line-height: 1.35; color: var(--mute); }
   .metrics div { min-width: 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; color: var(--mute); }
@@ -209,7 +199,7 @@
   .node .ln::after { content: ""; position: absolute; left: -1px; width: 3px; height: 1rem; border-radius: 2px; background: var(--accent); animation: run 2.4s linear infinite; animation-delay: calc(var(--n) * 0.48s); }
   @keyframes run { 0% { top: -1rem; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
   .node .tg { color: var(--accent); font-size: 0.78rem; }
-  .node h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0.1rem 0 0.15rem; }
+  .node h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0.1rem 0 0.15rem; }
   .node p { color: var(--mute); font-size: 0.95rem; line-height: 1.4; }
 
   /* ---------- more work ---------- */
@@ -219,7 +209,7 @@
   .row:last-child { border-bottom: 1px solid var(--line); }
   .row::before { content: ""; position: absolute; inset: 0; background: var(--bg2); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: -1; }
   .row:hover::before { transform: scaleX(1); }
-  .row h4 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.025em; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .row h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; line-height: 1.1; letter-spacing: -0.025em; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .row:hover h4 { transform: translateX(0.6rem); }
   .row p { color: var(--mute); max-width: 60ch; }
   .row .mono { color: var(--accent); }
@@ -233,7 +223,7 @@
   .tl-item::before { content: ""; position: absolute; left: -2.25rem; top: 0.45rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); transition: background 0.4s, border-color 0.4s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .tl-item.on::before { background: var(--accent); border-color: var(--accent); transform: scale(1.15); }
   .tl-when { color: var(--accent); }
-  .tl-item h4 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.1; letter-spacing: -0.025em; }
+  .tl-item h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; line-height: 1.1; letter-spacing: -0.025em; }
   .tl-item .org { color: var(--mute); margin-top: 0.25rem; }
   .tl-item ul { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
   .tl-item li { max-width: 58ch; padding-left: 1.1rem; position: relative; }
@@ -251,7 +241,7 @@
   @media (min-width: 1100px) { .stack { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .sg { border-top: 1px solid var(--line); padding-top: 1.1rem; }
   .sg .mono { color: var(--accent); margin-bottom: 0.9rem; display: block; }
-  .sg li { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.35; letter-spacing: -0.02em; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; width: fit-content; }
+  .sg li { font-family: var(--f-display); font-weight: 500; font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.02em; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; width: fit-content; }
   .sg li:hover { transform: translateX(0.5rem); color: var(--accent); }
   .sg .note { margin-top: 1.1rem; color: var(--mute); font-size: 0.9rem; }
 
@@ -262,8 +252,8 @@
   .contact-in a, .contact-in button { pointer-events: auto; }
   .contact .label { color: var(--inv-accent); margin: 0; }
   .contact h2 { max-width: 12ch; }
-  .contact .lead { max-width: 40ch; color: var(--inv-mute); font-size: 1.2rem; }
-  .mail { display: block; width: fit-content; max-width: 100%; text-decoration: none; font-family: var(--f-display); font-weight: 650; font-size: clamp(1.45rem, 6.4vw, 5.2rem); line-height: 1; letter-spacing: -0.04em; font-variation-settings: "wdth" 88, "opsz" 96; overflow-wrap: anywhere; }
+  .contact .lead { max-width: 40ch; color: var(--inv-mute); font-size: 1.0625rem; }
+  .mail { display: block; width: fit-content; max-width: 100%; text-decoration: none; font-family: var(--f-display); font-weight: 650; font-size: clamp(1.15rem, 4.5vw, 2.25rem); line-height: 1; letter-spacing: -0.04em; overflow-wrap: anywhere; }
   .mail .cw { padding-bottom: 0.18em; margin-bottom: -0.18em; }
   .mail:hover { color: var(--inv-accent); }
   .acts { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; }
@@ -371,8 +361,8 @@
               <div><dt><span class="num" data-to="1" data-suffix="×">1×</span></dt><dd>one offer per customer, per store, per 24 hours</dd></div>
               <div><dt><span class="num" data-to="3">3</span></dt><dd>retries, then a dead-letter queue</dd></div>
             </dl>
-            <ul class="tags mono"><li>Kinesis</li><li>Glue</li><li>DynamoDB</li><li>Lambda</li><li>SNS</li><li>SAM</li><li>GitHub Actions</li></ul>
-            <p class="status">Streaming, enrichment and the campaign trigger are built. The daily batch layer, monitoring and deployment from CI are next.</p>
+            <ul class="tags mono"><li>Kinesis</li><li>Glue</li><li>DynamoDB</li><li>Lambda</li><li>SNS</li><li>SAM</li><li>Step Functions</li><li>EventBridge</li><li>Athena</li><li>Iceberg</li><li>CloudWatch</li><li>GitHub Actions</li></ul>
+            <p class="status">Streaming, the campaign trigger and the daily batch are built and verified on AWS. Merges to main deploy to dev through GitHub Actions with OIDC, and a CloudWatch dashboard, alarms and a budget alert are in place.</p>
             <a class="src" id="repo" href="https://github.com/bigcatego/geo-campaign" target="_blank" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
           </div>
           <div class="frame">
@@ -383,6 +373,7 @@
               <li class="node" style="--n:2"><i class="d"></i><i class="ln"></i><div><span class="mono tg">Glue streaming</span><h4>Validate, enrich, geofence</h4><p>Bad records go to quarantine with a reason code.</p></div></li>
               <li class="node" style="--n:3"><i class="d"></i><i class="ln"></i><div><span class="mono tg">DynamoDB</span><h4>One flag per customer and store</h4><p>A conditional write decides, so duplicates cannot pass.</p></div></li>
               <li class="node" style="--n:4"><i class="d"></i><i class="ln"></i><div><span class="mono tg">Lambda and SNS</span><h4>The offer, once</h4><p>Idempotent, with an hourly send cap.</p></div></li>
+              <li class="node" style="--n:5"><i class="d"></i><i class="ln"></i><div><span class="mono tg">Step Functions and Athena</span><h4>Daily summaries</h4><p>Iceberg tables behind a quality gate, and re-runs change nothing.</p></div></li>
             </ol>
           </div>
         </article>
@@ -398,6 +389,7 @@
               <div><dt>1 rename</dt><dd>to add a photo to the gallery</dd></div>
             </dl>
             <ul class="tags mono"><li>S3</li><li>CloudFront</li><li>API Gateway</li><li>Lambda</li><li>DynamoDB</li><li>SAM</li></ul>
+            <a class="src" href="https://github.com/bigcatego/phethies-beauty-website" target="_blank" rel="noopener">Read the code <span aria-hidden="true">↗</span></a>
           </div>
           <div class="frame">
             <span class="mono">How a visit travels</span>
@@ -477,7 +469,7 @@
       <div class="stack">
         <div class="sg"><span class="mono">Data engineering</span><ul><li>Python</li><li>SQL</li><li>PySpark</li><li>Apache Kafka</li><li>Apache Airflow</li><li>ETL and ELT, data modelling</li></ul></div>
         <div class="sg"><span class="mono">Big data</span><ul><li>Cloudera Data Engineering</li><li>HDFS and Impala</li><li>Spark</li><li>Parquet</li></ul></div>
-        <div class="sg"><span class="mono">Cloud</span><ul><li>AWS S3, Lambda, RDS, EC2</li><li>VPC, IAM, CloudWatch</li><li>CloudFormation</li><li>Google Cloud Dataflow, Pub/Sub</li></ul><p class="note">Also in the projects above: Kinesis, Glue, DynamoDB, SNS and AWS SAM.</p></div>
+        <div class="sg"><span class="mono">Cloud</span><ul><li>AWS S3, Lambda, RDS, EC2</li><li>VPC, IAM, CloudWatch</li><li>CloudFormation</li><li>Google Cloud Dataflow, Pub/Sub</li></ul><p class="note">Also in the projects above: Kinesis, Glue, DynamoDB, SNS, Step Functions, EventBridge, Athena, Iceberg and AWS SAM.</p></div>
         <div class="sg"><span class="mono">Analytics</span><ul><li>Power BI and DAX</li><li>A/B and significance testing</li><li>Regression and clustering</li><li>PostgreSQL</li></ul></div>
         <div class="sg"><span class="mono">Practice</span><ul><li>Git and GitHub Actions</li><li>Node.js</li><li>Agile</li></ul></div>
       </div>
@@ -495,6 +487,7 @@
         <button class="btn solid" id="copy" type="button">Copy email address</button>
         <a class="btn" href="https://linkedin.com/in/justbeingmrfresh" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="btn" id="gh" href="https://github.com/bigcatego" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/bigcatego/portfolio" target="_blank" rel="noopener">Code for this site <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="wrap">
@@ -731,7 +724,7 @@
     /* hero entrance */
     var chars = splitChars($('#name'));
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from(chars, { yPercent: 115, fontVariationSettings: '"wdth" 75, "wght" 200, "opsz" 96', duration: 1.5, stagger: 0.045 }, 0.1)
+    tl.from(chars, { yPercent: 115, fontWeight: 200, duration: 1.5, stagger: 0.045 }, 0.1)
       .from('.kicker', { opacity: 0, x: -24, duration: 1 }, 0.2)
       .from('#lede', { opacity: 0, y: 30, duration: 1.1 }, 0.7)
       .from('#hero-foot li', { opacity: 0, y: 16, duration: 0.9, stagger: 0.1 }, 0.95)
